@@ -1,37 +1,28 @@
-# MiraclePlus · Startup idea explorer
+# MiraclePlus · What makes an idea fit its founder?
 
-A founder enters a domain, background and interests. The prototype asks a language model to propose ideas and discuss market fit, timing, cost and co-founder needs.
+The most useful question I took from this 2023 venture copilot experiment was how to separate a founder's real advantage from a plausible story about a market. The public React prototype turns a founder brief into ideas, a proposed team and comparative scores.
 
-## Try a deliberately constrained founder brief
+[The prompt](src/MiraclePlusCopilot.js#L99-L127) asks for scores out of 100 on feasibility, product-market fit, people-mission fit and market potential. A table makes two proposals easy to compare. It can also give a guess about demand the same visual weight as a fact from a résumé.
 
-Imagine a former school librarian who wants to build a tool for teachers, has one month and can interview three schools. A plausible first idea is a shared reading-list organizer. The questions below turn that suggestion into something a founder could investigate.
+## Read one suggestion critically
 
-| Lens | Question for a reviewer |
-|---|---|
-| Founder fit | Which part of the workflow can the librarian observe directly? |
-| Demand | Which teacher currently keeps a duplicate list, and why? |
-| Timing | What would change before the next school term? |
-| Cost | Can one school try a manual version before a product is built? |
-| Team | What skill is missing for that first test? |
+Suppose a former school librarian wants to organize shared reading lists and can interview three schools this month. This is a fictional brief.
 
-This is an illustrative review exercise. The product idea and interview plan were written for the example.
+| Possible conclusion | What supports it? | What would test it? |
+|---|---|---|
+| The founder understands library workflows. | Prior role in the brief | Walk through a recent list update. |
+| Teachers duplicate work. | A hypothesis | Ask each school to show where it keeps the list. |
+| Schools would pay for automation. | No evidence in the brief | Identify who owns the budget and what they buy today. |
 
-## Implementation
+A firm-specific fundraising assistant was the broader ambition. This version passes a prompt to the model. It has no documented retrieval path from an internal knowledge base or calibration for the scores.
 
-Open [the copilot component](src/MiraclePlusCopilot.js) and follow `generateIdeas` into `callOpenAI`. The prompt requests an HTML table in the user’s language. [The React entry](src/index.js) mounts the form.
-
-Use fictional founder details for local inspection. A useful manual check is whether each proposed idea explains why the founder could execute it and which claims need evidence. The legacy client-side model integration should stay disabled with real credentials.
-
-## Run locally
+<details>
+<summary>Trace the founder brief locally</summary>
 
 ```sh
 npm ci && npm start
 ```
 
-## Prototype scope
+[The entry point](src/index.js) mounts [the copilot](src/MiraclePlusCopilot.js). Follow `generateIdeas` into `callOpenAI` to inspect how the founder's domain, interests and résumé become a request for HTML in the user's language. Use fictional details only. Keep the legacy browser integration disconnected from real credentials.
 
-The source implements prompt-based idea generation. This checkout does not establish retrieval from an internal document collection or the accuracy of market estimates.
-
-## What would make a suggestion useful?
-
-Run the same brief with a different time constraint. An idea that still assumes months of work after the budget drops to a week has ignored an important fact. Preserve the original brief next to the output and label unsupported market claims as hypotheses to test.
+</details>
